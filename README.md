@@ -36,7 +36,7 @@ Dataset yang digunakan adalah **Daily Minimum Temperatures in Melbourne, Austral
   * `Temp`: Suhu minimum harian dalam satuan derajat Celcius (°C).
 * **Karakteristik Data:** Data menunjukkan pola musiman (*seasonality*) tahunan yang sangat konsisten—suhu mencapai puncak tertinggi di awal/akhir tahun (musim panas Australia) dan turun ke titik terendah di pertengahan tahun (musim dingin Australia).
 
-![Daily Minimum Temperatures in Melbourne](images/eda_temperature.png)
+![Daily Minimum Temperatures in Melbourne](eda_temperature.png)
 
 ### Tahapan Preprocessing
 1. **Chronological Split:** Data dibagi secara berurutan sebesar **80% data latih** (1981–1988) dan **20% data uji** (1989–1990) tanpa diacak untuk menjaga urutan waktu dan mencegah *data leakage*.
@@ -51,7 +51,7 @@ Dataset yang digunakan adalah **Daily Minimum Temperatures in Melbourne, Austral
 
 Model dilatih menggunakan *optimizer* **Adam**, fungsi kerugian **Mean Squared Error (MSE)**, *validation split* 10%, serta *callback* **EarlyStopping** (`patience=5`, `restore_best_weights=True`).
 
-![Kurva Loss Pelatihan Model LSTM](images/training_loss.png)
+![Kurva Loss Pelatihan Model LSTM](training_loss.png)
 
 * **Konvergensi Stabil:** *Training loss* turun tajam dari `0.022` pada epoch awal hingga stabil di kisaran `0.0097` sebelum berhenti otomatis pada epoch ke-23.
 * **Tidak Terjadi Overfitting:** Kurva *validation loss* (`~0.0094`) bergerak sejajar dan sedikit berada di bawah *training loss*. Hal ini normal dan positif karena lapisan `Dropout(0.2)` hanya aktif mengacak neuron saat fase *training* (membuat *training loss* sedikit lebih tinggi), sementara seluruh neuron aktif penuh saat evaluasi validasi.
@@ -68,7 +68,7 @@ Setelah hasil prediksi dikembalikan ke skala asli (°C) menggunakan `inverse_tra
 
 ### C. Perbandingan Suhu Aktual vs. Prediksi LSTM
 
-![Perbandingan Suhu Aktual vs Prediksi LSTM](images/actual_vs_predicted.png)
+![Perbandingan Suhu Aktual vs Prediksi LSTM](actual_vs_predicted.png)
 
 * **Kekuatan Model:** Garis prediksi LSTM (merah putus-putus) mengikuti ritme naik-turun musiman data aktual (biru) dengan sangat presisi sepanjang periode 1989–1990, baik saat fase musim panas maupun musim dingin.
 * **Limitasi yang Teramati:** Model cenderung menghaluskan (*smoothing*) lonjakan suhu ekstrem yang terjadi secara tiba-tiba dalam satu hari. Ini adalah perilaku wajar dari optimasi *MSE loss* pada data univariat karena model hanya mengandalkan histori suhu tanpa fitur meteorologi tambahan (seperti kelembapan, tekanan udara, atau kecepatan angin).
@@ -84,5 +84,5 @@ Setelah hasil prediksi dikembalikan ke skala asli (°C) menggunakan `inverse_tra
 * `Dense(1)`
 
 ### Akses Kode Sumber
-* **Google Colab Notebook:** [Klik di sini untuk membuka di Google Colab](MASUKKAN_LINK_COLAB_KAMU_DI_SINI)
+* **Google Colab Notebook:** [Klik di sini untuk membuka di Google Colab](https://colab.research.google.com/drive/1d0d24f7HwDVgT3A0BLByEfx_68NA9AkK?usp=sharing)
 * **File Notebook Repositori:** [`LSTM_Melbourne_Temperature.ipynb`](./LSTM_Melbourne_Temperature.ipynb)
