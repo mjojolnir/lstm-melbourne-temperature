@@ -85,4 +85,4 @@ Setelah hasil prediksi dikembalikan ke skala asli (°C) menggunakan `inverse_tra
 
 ### Akses Kode Sumber
 * **Google Colab Notebook:** [Klik di sini untuk membuka di Google Colab](https://colab.research.google.com/drive/1d0d24f7HwDVgT3A0BLByEfx_68NA9AkK?usp=sharing)
-* **File Notebook Repositori:** [`LSTM_Melbourne_Temperature.ipynb`](./LSTM_Melbourne_Temperature.ipynb)
+* **File Notebook Repositori:** [`LSTM_Melbourne_Temperature.ipynb`](LSTM_DL_9_GSLC_2_Jonathan_Raffael.ipynb)
